@@ -73,9 +73,6 @@ export function PanelShell({
                 sizes="140px"
                 priority
               />
-              <span className="border-l border-white/30 pl-2.5 text-sm text-white/75">
-                business
-              </span>
             </Link>
             <MobileNav>{sidebar}</MobileNav>
           </div>
@@ -100,9 +97,6 @@ function Sidebar({ signer, active }: { signer: SessionSigner; active: string }) 
           className="h-6 w-auto"
           sizes="140px"
         />
-        <span className="border-l border-white/30 pl-2.5 text-sm text-white/75">
-          business
-        </span>
       </Link>
 
       <nav aria-label="Secciones del panel" className="mt-9">
