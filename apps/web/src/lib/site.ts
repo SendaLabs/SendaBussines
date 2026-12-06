@@ -10,6 +10,8 @@ export const site = {
 export const BUSINESS_PATH = "/empresas";
 export const BUSINESS_LOGIN_PATH = "/empresas/ingresar";
 export const BUSINESS_DASHBOARD_PATH = "/empresas/panel";
+export const BUSINESS_EXPENSES_PATH = "/empresas/panel/expenses";
+export const BUSINESS_REVIEW_PATH = "/empresas/panel/review";
 
 // The waitlist does not have an in-app registration flow yet. Each CTA
 // opens a separate, correctly described email request instead of sending
