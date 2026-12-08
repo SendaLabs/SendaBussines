@@ -20,9 +20,6 @@ export const metadata: Metadata = {
   },
   description:
     "Gestión de gastos, cuentas a pagar y pagos transfronterizos para tu empresa.",
-  icons: {
-    icon: "/images/favicon.png",
-  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
