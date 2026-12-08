@@ -2,15 +2,6 @@
 
 Tu negocio ya cruza fronteras ,tus finanzas deberian funcionar en una sola plataforma 
 
-
-## Summary
-
-Senda Business is a testnet pilot for small and medium businesses that need one place to see their spending and pay a supplier.
-
-The company signs in, registers a supplier payment, and funds it with testnet USDC. The USDC sits in a Trustless Work v2 multi-release escrow until the company releases the milestone. The supplier name and country stay off the public ledger.
-
-This repository does not yet do per-project spend limits, receipt rules, or scheduled settlement. Those are described below as targets, not as features that run today.
-
 ## Problem
 
 In Latin America, many small and medium-sized enterprises (SMEs) still manage a large portion of their finances manually. Often, the business owner only learns the final amount after the money has already left the account. I’ve seen this same scenario a thousand times: a company invoicing clients abroad, working with suppliers in three different countries, and losing both time and money every time it moves funds across borders—slow wire transfers, exchange rates that no one understands, and hidden fees that only surface later.
