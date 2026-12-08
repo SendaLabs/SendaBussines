@@ -307,7 +307,8 @@ impact comes when we keep the focus on people.*
       <strong>Cofundador & CPO</strong><br />
       <sub>Information Technology Management</sub><br /><br />
       <a href="http://framedby.me/">Portafolio</a> · 
-      <a href="https://linkedin.com/">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/emilio-alfaro/">LinkedIn</a>
+      <a href="https://x.com/eml0aa">Twitter</a>
     </td>
   </tr>
 </table>
