@@ -292,6 +292,37 @@ Quick contribution guide
 4. Push to the branch: git push origin feature/amazing-feature
 5. Open a pull request
 
+## Equipo 
+We are two builders working across product, engineering and blockchain. We believe
+technology is not an end, but a tool to make people's lives easier and better. *Its real
+impact comes when we keep the focus on people.*
+ 
+
+<div align="center">
+<br />
+
+<table>
+  <tr>
+    <td align="center" width="320">
+      <h3>Delfina Corradini</h3>
+      <strong>Cofundadora & CTO</strong><br />
+      <sub>Systems Engineer · Full Stack & Blockchain Developer</sub><br /><br />
+      <a href="https://github.com/delfinacorr">GitHub</a> · 
+      <a href="https://linkedin.com/in/delfina-luna-corradini">LinkedIn</a>
+      <a href="https://x.com/Delfiicorradini">twitter</a>
+    </td>
+    <td align="center" width="320">
+      <h3>Emilio Alfaro</h3>
+      <strong>Cofundador & CPO</strong><br />
+      <sub>Information Technology Management</sub><br /><br />
+      <a href="http://framedby.me/">Portafolio</a> · 
+      <a href="https://linkedin.com/">LinkedIn</a>
+    </td>
+  </tr>
+</table>
+</div>
+
+
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](./LICENSE) file for details.
