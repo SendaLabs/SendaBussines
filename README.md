@@ -15,6 +15,28 @@ The public data behind that gap:
 
 What this pilot does about it, on Stellar testnet: it records a supplier payment and holds the USDC in escrow until the company releases it. It does not claim a fee reduction, a locked exchange rate, or settlement on a schedule.
 
+## Estado actual
+
+Piloto funcional en Stellar testnet. Una empresa ingresa, ve un solo libro y puede registrar un pago a un proveedor, retener el USDC en un escrow de Trustless Work y liberarlo. Hay una corrida completa registrada el 26 de octubre de 2026. El panel sigue con la etiqueta de demostración. Las pantallas de gastos y de cola de revisión muestran datos de ejemplo.
+
+### Qué funciona hoy en testnet
+
+- **Ingreso.** Google, o una billetera Stellar por SEP-10. La API verifica la firma y deja la cookie `senda_session`.
+- **Libro de la empresa.** `/empresas/panel` muestra saldo, cuentas por pagar, gasto, flujo, categorías, pagos y actividad. Un libro vacío muestra ceros.
+- **Registro.** Nombre del proveedor, cuenta Stellar, país, monto en USD enteros y fecha de vencimiento. El pago queda `pending`.
+- **Fondeo y liberación.** Escrow multi-release de Trustless Work v2, con USDC de testnet. El servidor firma con `TREASURY_SECRET`. El pago pasa a `approved` y después a `released`. Hace falta `TRUSTLESS_WORK_API_KEY`.
+- **Tope mensual.** 50.000 USD por empresa. Un pago que lo supera se rechaza con *"Este pago supera el tope del mes."*
+- **Texto público.** En el ledger queda `Cuenta por pagar` / `Pago`. El nombre y el país del proveedor no se escriben en Stellar. La API guarda un SHA-256 de los datos del pago.
+- **Corrida registrada.** El 26 de octubre de 2026: deploy, fondeo de 10 USDC y liberación. Los hashes están en [Testnet escrow](#testnet-escrow).
+
+### Próximo desarrollo
+
+El siguiente sprint, todavía fuera de este repositorio:
+
+- Depósito SEP-24 a la cuenta de tesorería (`STELLAR_ADMIN_PUBLIC`).
+- Registro de eventos de uso.
+- Tablero de métricas armado desde ese registro.
+
 ## User
 
 SMEs in Latin America, and the person who registers or releases a supplier payment.
