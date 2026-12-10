@@ -7,6 +7,8 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 
+import logoBlanco from "@/components/senda-logo-horizontal-blanco.png";
+
 const nav = [
   { label: "Inicio", icon: Home, active: true },
   { label: "Tesorería", icon: Landmark, active: false },
@@ -101,11 +103,10 @@ function DashboardScreen() {
     <div className="grid min-h-[18.5rem] grid-cols-[4.4rem_1fr] text-[#171918] sm:min-h-[24rem] sm:grid-cols-[7.6rem_1fr]">
       <aside className="border-r border-[#e4e0d6] bg-[#f3f0e8] px-2 py-3 sm:px-3">
         <Image
-          src="/images/logoverde.png"
+          src={logoBlanco}
           alt=""
-          width={120}
-          height={28}
-          className="mb-4 h-3.5 w-auto sm:h-4"
+          className="mb-4 h-3.5 w-auto brightness-0 sm:h-4"
+          sizes="80px"
         />
         <ul className="space-y-1">
           {nav.map((item) => {

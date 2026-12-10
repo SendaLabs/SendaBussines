@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 
+import logoBlanco from "@/components/senda-logo-horizontal-blanco.png";
 import { Button } from "@/components/ui/button";
 import { BUSINESS_LOGIN_PATH, BUSINESS_PATH } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -23,11 +24,9 @@ export function BusinessHeader() {
       <div className="mx-auto flex h-[4.5rem] w-full max-w-[1440px] items-center justify-between gap-4 px-5 md:px-8 lg:px-12">
         <Link href={BUSINESS_PATH} className="shrink-0" aria-label="Senda">
           <Image
-            src="/images/logoverde.png"
+            src={logoBlanco}
             alt="Senda"
-            width={430}
-            height={101}
-            className="h-8 w-auto"
+            className="h-8 w-auto brightness-0"
             sizes="160px"
             priority
           />

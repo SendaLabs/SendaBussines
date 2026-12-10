@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import logoBlanco from "@/components/senda-logo-horizontal-blanco.png";
 import { Shell } from "@/components/shell";
 import { BUSINESS_PATH, site } from "@/lib/site";
 
@@ -30,11 +31,10 @@ export function BusinessFooter() {
       <Shell className="grid gap-6 py-6 md:grid-cols-[1.3fr_1fr_1fr_1fr] md:gap-7 md:py-7">
         <div>
           <Image
-            src="/images/logoverde.png"
+            src={logoBlanco}
             alt="Senda"
-            width={430}
-            height={101}
-            className="h-9 w-auto"
+            className="h-9 w-auto brightness-0"
+            sizes="180px"
           />
           <div className="mt-4 flex gap-2">
             <SocialLink href={site.linkedin} label="LinkedIn">
