@@ -5,7 +5,11 @@ import {
   type BusinessPaymentStatus,
 } from "@senda/shared";
 
-import type { DashboardFilters } from "@/components/business/dashboard/filters";
+import { DashboardFilterControls } from "@/components/business/dashboard/dashboard-filter-controls";
+import {
+  CATEGORY_PERIOD_LABELS,
+  type DashboardFilters,
+} from "@/components/business/dashboard/filters";
 import { FundEscrowButton } from "@/components/business/dashboard/fund-escrow-button";
 import { NewSupplierPaymentButton } from "@/components/business/dashboard/new-supplier-payment-dialog";
 import { PanelShell } from "@/components/business/dashboard/panel-shell";
@@ -77,7 +81,7 @@ export function BusinessDashboardPage({
           >
             <Header
               data={data}
-              region={filters.region}
+              filters={filters}
               treasuryAccount={treasuryAccount}
               signer={signer}
             />
@@ -85,7 +89,7 @@ export function BusinessDashboardPage({
 
             <div className="grid gap-5 lg:grid-cols-2 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_minmax(0,0.8fr)]">
               <CashFlow points={data.cashFlow} range={filters.range} />
-              <Categories data={data} />
+              <Categories data={data} categoryPeriod={filters.categoryPeriod} />
               <Cards data={data} />
             </div>
 
@@ -101,17 +105,17 @@ export function BusinessDashboardPage({
 
 function Header({
   data,
-  region,
+  filters,
   treasuryAccount,
   signer,
 }: {
   data: BusinessDashboard;
-  region: DashboardFilters["region"];
+  filters: DashboardFilters;
   treasuryAccount: string;
   signer: SessionSigner;
 }) {
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
       <div>
         <div className="mb-2 inline-flex items-center gap-2">
           <span className="rounded-full bg-forest/10 px-2.5 py-0.5 text-[0.68rem] font-medium tracking-wide text-forest uppercase">
@@ -129,9 +133,7 @@ function Header({
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded-xl border border-stone bg-white px-3 py-2 text-sm text-charcoal">
-          {COUNTRY_LABELS[region] ?? region}
-        </span>
+        <DashboardFilterControls filters={filters} />
         <span className="rounded-xl border border-stone bg-white px-3 py-2 text-sm text-charcoal">
           {data.period.from.slice(8)}/{data.period.from.slice(5, 7)} –{" "}
           {data.period.to.slice(8)}/{data.period.to.slice(5, 7)}
@@ -259,10 +261,22 @@ function CashFlow({
   );
 }
 
-function Categories({ data }: { data: BusinessDashboard }) {
+function Categories({
+  data,
+  categoryPeriod,
+}: {
+  data: BusinessDashboard;
+  categoryPeriod: DashboardFilters["categoryPeriod"];
+}) {
   const total = data.categories.slices.reduce((sum, s) => sum + s.amount, 0) || 1;
+  const periodLabel = data.categories.month
+    ? `${CATEGORY_PERIOD_LABELS[categoryPeriod]} · ${data.categories.month}`
+    : CATEGORY_PERIOD_LABELS[categoryPeriod];
   return (
-    <Panel title="Gastos por categoría">
+    <Panel
+      title="Gastos por categoría"
+      action={<span className="text-xs text-charcoal/55">{periodLabel}</span>}
+    >
       <ul className="space-y-3">
         {data.categories.slices.map((slice) => {
           const share = slice.amount / total;

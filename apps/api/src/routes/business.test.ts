@@ -513,3 +513,57 @@ test("POST approve without cookie is 401", async () => {
     assert.equal(res.statusCode, 401);
   });
 });
+
+
+// ─── Seeded dashboard filter & malformed query tests ───────────────────────
+
+test("GET /business/dashboard filters region, cash-flow range, and category period on seeded book", async () => {
+  await withReviewApp(async (rApp, tok) => {
+    const defaultRes = await rApp.inject({
+      method: "GET",
+      url: API_ROUTES.businessDashboard,
+      headers: { cookie: cookie(tok) },
+    });
+    const defaults = dashboardOf(defaultRes);
+    assert.equal(defaults.countryVolumes.length, 4);
+    assert.ok(defaults.cashFlow.length > 6);
+    assert.equal(defaults.categories.month, "2026-10");
+
+    const filteredRes = await rApp.inject({
+      method: "GET",
+      url: `${API_ROUTES.businessDashboard}?region=US&range=6&categories=previous`,
+      headers: { cookie: cookie(tok) },
+    });
+    const filtered = dashboardOf(filteredRes);
+    assert.deepEqual(
+      filtered.countryVolumes.map((item) => item.country),
+      ["US"],
+    );
+    assert.ok(filtered.upcomingPayments.every((p) => p.country === "US"));
+    assert.ok(
+      filtered.activity.every((a) => a.from === "US" || a.to === "US"),
+    );
+    assert.equal(filtered.cashFlow.length, 6);
+    assert.equal(filtered.categories.month, "2026-09");
+  });
+});
+
+test("GET /business/dashboard falls back to defaults for malformed or unknown filter values", async () => {
+  await withReviewApp(async (rApp, tok) => {
+    const baseline = dashboardOf(
+      await rApp.inject({
+        method: "GET",
+        url: API_ROUTES.businessDashboard,
+        headers: { cookie: cookie(tok) },
+      }),
+    );
+    const malformed = dashboardOf(
+      await rApp.inject({
+        method: "GET",
+        url: `${API_ROUTES.businessDashboard}?region=BR&range=99&categories=yearly`,
+        headers: { cookie: cookie(tok) },
+      }),
+    );
+    assert.deepEqual(malformed, baseline);
+  });
+});
