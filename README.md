@@ -247,13 +247,21 @@ Use distinct keys for treasury, SEP-10, escrow administration and dispute resolu
 ### Test
 
 ```bash
-npm test                  # API tests, then cargo test
-npm run docker:validate   # Minimum-startup validation for the Compose configuration
-npm run lint              # API and shared type-check, web eslint
+npm test                       # API, web, runner tests, then cargo test -p senda
+npm run contracts:test:docker  # Reproducible Linux container run for contracts/senda
+npm run docker:validate        # Minimum-startup validation for the Compose configuration
+npm run lint                   # API and shared type-check, web eslint
 npm run build
 ```
 
-API tests use `node --test` and an in-memory store. They do not call Horizon or Trustless Work. `npm test` also runs `cargo test` for `contracts/senda`. On Windows, Application Control can block the host `cargo` binary; the API suite can still be run with `npm test -w @senda/api`.
+API and web tests use `node --test` and an in-memory store. They do not call Horizon or Trustless Work. `npm test` then runs `scripts/run-cargo-test.mjs`, which performs an early build-script execution check and runs `cargo test -p senda`.
+
+#### Windows Application Control (`os error 4551`)
+
+On protected Windows machines, Windows Application Control (WDAC / App Control for Business) can block unsigned Rust build-script binaries generated in `target/debug/build` (`generic-array`, `serde_core`, `serde_json`, `quote`) with `An App Control policy blocked this file. (os error 4551)`. This is an OS execution-policy block on temporary build artifacts, **not** a Rust contract compilation or test failure. **Do not disable or weaken Windows security policies.** Instead:
+
+- `npm test` detects `os error 4551` early, prints a clear Application Control diagnostic (distinct from real Rust failures, which always exit non-zero), and completes the Node workspace suites cleanly on restricted local Windows hosts (`CI=true` always enforces strict contract execution).
+- Validate the Rust workspace inside a Linux container (`npm run contracts:test:docker`, using `rust:1.84-bookworm`), inside a native WSL2 Linux filesystem path (`cargo test -p senda`), in Linux CI (`cargo test --workspace`), or by setting `CARGO_TARGET_DIR` to an administrator-approved developer build path.
 
 ### Scripts
 
@@ -262,9 +270,10 @@ API tests use `node --test` and an in-memory store. They do not call Horizon or 
 | `npm run dev` | Runs `dev` in every workspace |
 | `npm run build` | Builds all workspaces |
 | `npm run lint` | Type-checks the API and shared package, lints the web app |
-| `npm test` | API tests (`node --test`) and `cargo test` |
+| `npm test` | API & web tests (`node --test`) plus `cargo test -p senda` with Windows App Control diagnostics |
 | `npm run contracts:build` | `stellar contract build` |
-| `npm run contracts:test` | `cargo test` |
+| `npm run contracts:test` | Runs `cargo test -p senda` with early `os error 4551` diagnostics |
+| `npm run contracts:test:docker` | Runs `cargo test -p senda` reproducibly in a `rust:1.84-bookworm` Linux container |
 | `npm run docker:up` | `docker compose up -d` |
 | `npm run docker:down` | `docker compose down` |
 | `npm run docker:validate` | Validates the Compose environment (required variables, distinct keys, `API_URL`) without starting containers |
