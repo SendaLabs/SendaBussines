@@ -15,9 +15,10 @@
     "build:web": "npm run build -w @senda/web",
     "build:api": "npm run build -w @senda/api",
     "lint": "npm run lint --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present && cargo test",
+    "test": "npm run test --workspaces --if-present && node --test scripts/run-cargo-test.test.mjs && node scripts/run-cargo-test.mjs --workspace-suite",
     "contracts:build": "stellar contract build",
-    "contracts:test": "cargo test",
+    "contracts:test": "node scripts/run-cargo-test.mjs",
+    "contracts:test:docker": "node scripts/run-cargo-test.mjs --docker",
     "docker:up": "docker compose up -d",
     "docker:down": "docker compose down",
     "docker:validate": "node scripts/validate-docker-startup.mjs"
